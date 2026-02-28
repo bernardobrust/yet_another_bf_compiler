@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 int main(int argc, char *argv[]) {
   if (argc == 1) {
@@ -45,31 +44,25 @@ int main(int argc, char *argv[]) {
     switch (current) {
       case '>':
         ++data_pointer;
-        ++code_pointer;
         break;
 
       case '<':
         --data_pointer;
-        ++code_pointer;
         break;
 
       case '.':
         putchar(memory[data_pointer]);
-        ++code_pointer;
         break;
       case ',':
         memory[data_pointer] = getchar();
-        ++code_pointer;
         break;
 
       case '+':
         memory[data_pointer]++;
-        ++code_pointer;
         break;
 
       case '-':
         memory[data_pointer]--;
-        ++code_pointer;
         break;
 
       case '[':
@@ -83,7 +76,6 @@ int main(int argc, char *argv[]) {
               --depth;
           }
         }
-        ++code_pointer;
         break;
 
       case ']':
@@ -97,17 +89,12 @@ int main(int argc, char *argv[]) {
               --depth;
           }
         }
-        ++code_pointer;
-        break;
-
-      default:
-        ++code_pointer;
         break;
     }
+
+    ++code_pointer;
   }
-  printf("\n");
 
   free(code);
-
   return 0;
 }
